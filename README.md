@@ -94,6 +94,9 @@ Use `app_panel`, `surface_card`, `app_toolbar`, `app_scroll` and `app_error` ins
 `app_surface`. The classes define appearance; apps own event handling and state. The complete
 entry includes a page reset and should be loaded once per app or iframe.
 
+The reset turns text selection off for the page. Input fields, `code` and `pre` stay selectable, and
+`nas_selectable` does the same for a file name, a path or any other text worth copying.
+
 For variables, mixins and placeholders without emitted global rules:
 
 ```scss

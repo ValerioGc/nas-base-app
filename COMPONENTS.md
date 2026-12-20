@@ -64,6 +64,7 @@ also remain outside the library.
 | `nas-picture-manager` | Iframe behavior, NAS palette and tools                                                                              |
 | `nas-security-center` | Bridge adapter, context, i18n, icons, switch, stepper, modal container, power intervals, controls, styles and tools |
 | `nas-sync-manager`    | Context, i18n, layout, dialogs, confirmation, loading, empty states, stepper, sizes, styles and tools               |
+| `nas-text-editor`     | Bridge adapter, context, i18n, icons, dialogs, confirmations, styles and tools                                      |
 | `nas-system-monitor`  | Bridge adapter, context, i18n, icons, loading, switch, stepper, modal container, documents and controls             |
 
 The shared layout uses a 760px mobile breakpoint. Apps supply their own content, labels and

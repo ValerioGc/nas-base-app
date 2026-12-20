@@ -13,16 +13,18 @@ import {
 } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { syncBuiltinESMExports } from 'node:module';
+import { gunzipSync } from 'node:zlib';
 import test from 'node:test';
 import { toolFixture } from '../helpers/script-tools.mjs';
 import { packLibrary } from '../../../scripts/release/release-library.mjs';
 
 function application(t) {
   const f = toolFixture(t);
-  for (const path of ['backend', 'dist/axum', 'src/assets', 'target/release'])
+  for (const path of ['backend', 'dist/axum/assets', 'src/assets', 'target/release'])
     mkdirSync(join(f.root, path), { recursive: true });
   writeFileSync(join(f.root, 'backend/Cargo.toml'), '[package]\nname="sample"\nversion="1.2.3"\n');
   writeFileSync(join(f.root, 'dist/axum/index.html'), '<main>Sample</main>');
+  writeFileSync(join(f.root, 'dist/axum/assets/app.js'), 'export const a = 1;\n'.repeat(100));
   writeFileSync(join(f.root, 'src/assets/logo.svg'), '<svg/>');
   writeFileSync(join(f.root, 'target/release/sample'), '#!/bin/sh\nexit 0\n');
   f.json('package.json', { version: '1.2.3' });
@@ -60,6 +62,15 @@ test('NAS packaging chooses the Cargo release binary, verifies tags and prunes o
   const archive = join(f.root, 'release-assets', `sample-1.2.3-linux-${process.arch}.tar.gz`);
   assert.ok(existsSync(archive));
   f.cli('axium/test-nas-package.mjs', [archive, '--archive-only']);
+  const packed = (path) => execFileSync('tar', ['-xzOf', archive, `./dist/${path}`]);
+  assert.equal(
+    gunzipSync(packed('assets/app.js.gz')).toString(),
+    packed('assets/app.js').toString(),
+  );
+  assert.throws(() =>
+    execFileSync('tar', ['-xzOf', archive, './dist/index.html.gz'], { stdio: 'pipe' }),
+  );
+  assert.equal(existsSync(join(f.root, 'dist/axum/assets/app.js.gz')), false);
   f.metadata.packages[0].targets = [];
   delete f.manifest.app.icon;
   f.json('nas-app.json', f.manifest);

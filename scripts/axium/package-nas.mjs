@@ -17,6 +17,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, posix, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { backendPackage } from './backend-paths.mjs';
+import { compressInterface } from './compress-interface.mjs';
 import { pruneAssets } from '../pipeline/prune-assets.mjs';
 import { readJson, runCli, writeChecksum } from '../utils.mjs';
 
@@ -151,6 +152,7 @@ export function packageNas(options = {}, root = process.cwd()) {
     chmodSync(executable, 0o755);
 
     cpSync(inside(values.ui), join(staging, 'dist'), { recursive: true });
+    compressInterface(join(staging, 'dist'));
 
     copyFileSync(inside(values.manifest), join(staging, 'nas-app.json'));
     if (icon !== undefined) {

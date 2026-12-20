@@ -82,6 +82,20 @@ describe('shared NAS styles', () => {
     expect(getComputedStyle(icon).filter).toBe('none');
   });
 
+  it('selects text only in the fields, the code and what an app marks', () => {
+    surface.innerHTML =
+      '<p>Label</p><button>Save</button><input /><textarea></textarea><code>id</code><pre>log</pre><span class="nas_selectable">photo.jpg</span>';
+    const selection = (selector: string) =>
+      getComputedStyle(document.querySelector(selector)!).getPropertyValue('user-select');
+    expect(selection('body')).toBe('none');
+    for (const selector of ['input', 'textarea', 'code', 'pre', '.nas_selectable']) {
+      expect(selection(selector)).toBe('text');
+    }
+    for (const selector of ['p', 'button']) {
+      expect(selection(selector)).not.toBe('text');
+    }
+  });
+
   it('keeps the helper entry free of global CSS rules', () => {
     expect(compile(resolve('src/styles/global.scss')).css).toBe('');
   });

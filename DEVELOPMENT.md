@@ -36,7 +36,8 @@ non-style sources. The app compiles Sass, without dependencies on sibling projec
 
 `nas:package` calls `scripts/release/release-library.mjs pack` to create the npm archive and
 SHA256 file. Shared app packaging creates a separate NAS archive containing the built frontend,
-backend binary, manifest and launcher entry point.
+backend binary, manifest and launcher entry point. `scripts/axium/compress-interface.mjs` writes a
+gzip copy beside each text file of the packaged frontend, for the backends that can send it.
 
 ## Conventions
 
