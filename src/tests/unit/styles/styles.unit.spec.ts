@@ -66,10 +66,11 @@ describe('shared NAS styles', () => {
     if (!button || !field || !panel) {
       throw new Error('Missing fixture controls');
     }
-    expect(getComputedStyle(button).display).toBe('inline-flex');
+    expect(getComputedStyle(button).alignItems).toBe('center');
+    expect(getComputedStyle(button).justifyContent).toBe('center');
     expect(getComputedStyle(button).opacity).toBe('0.55');
     expect(getComputedStyle(field).display).toBe('grid');
-    expect(getComputedStyle(panel).borderRadius).toBe('0.75rem');
+    expect(getComputedStyle(panel).borderRadius).toBe('12px');
   });
 
   it('keeps SVG masks free of image filters in primary buttons', () => {
