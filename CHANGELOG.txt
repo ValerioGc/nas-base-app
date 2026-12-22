@@ -2,6 +2,12 @@
 
 All notable changes to @valeriogc/nas-base-app are documented in this file.
 
+## [0.9.5]
+
+### Changed
+
+- Update devDependencies and fix style tests.
+
 ## [0.9.4]
 
 ### Added
