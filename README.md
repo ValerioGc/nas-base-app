@@ -2,7 +2,7 @@
 
 Vue 3 library for the shared parts of the NAS applications: layouts, SCSS themes, components,
 helpers, the launcher bridge using the `nas: 1` iframe protocol, and Node tools for building,
-packaging and releasing apps. The ten projects in `external-apps` use this library.
+packaging and releasing apps. The projects in `external-apps` use this library.
 
 The library has no Rust backend. Rust builds and coverage belong to the consuming applications.
 Sonar scanning is configured directly in each project's `package.json` and `sonar.properties`.
@@ -18,7 +18,7 @@ The package is published on GitHub Packages. Add this scope to the application's
 Declare the published version in `package.json`:
 
 ```json
-"dependencies": { "@valeriogc/nas-base-app": "0.9.0" }
+"dependencies": { "@valeriogc/nas-base-app": "0.9.5" }
 ```
 
 Local installs need a classic token with `read:packages` in your own `~/.npmrc`
