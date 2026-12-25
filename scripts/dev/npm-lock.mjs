@@ -1,5 +1,3 @@
-// Syncs and checks the npm package-lock.json file to ensure it is aligned with package.json.
-
 // --sync regenerates the lockfile without installing; --check verifies alignment.
 
 // Synchronization happens only with pnpm locally, npm and CI use the existing lockfile.

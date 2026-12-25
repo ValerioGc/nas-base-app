@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-// Test script for the NAS package using only native Node modules.
 
 import { pathToFileURL } from 'node:url';
 

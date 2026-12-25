@@ -68,9 +68,8 @@ function applySpacing(source) {
 }
 
 /**
- * Formats Vue SFC files according to Prettier configuration, ensuring proper spacing around script and style blocks.
- * @param {{ root?: string, checkOnly?: boolean }} param0
- * @returns {Promise<string[]>} List of files that were formatted or need formatting.
+ * Prettier plus the blank lines around the blocks of the Vue files. Returns the files formatted or
+ * to format.
  */
 export async function formatSfc({ root = process.cwd(), checkOnly = false } = {}) {
   const { format, resolveConfig } = createRequire(resolve(root, 'package.json'))('prettier');

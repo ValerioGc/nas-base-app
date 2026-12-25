@@ -1,5 +1,5 @@
 /**
- * The safelist contains classes and elements from the library components that PurgeCSS cannot detect in the consumer app's source code.
+ * Classes and elements of the library that PurgeCSS cannot find in the sources of the application.
  */
 export const nasPurgeSafelist = [
   'active',

@@ -1,5 +1,3 @@
-// Script to start the NAS backend in development mode.
-
 import { spawn } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';

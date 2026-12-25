@@ -1,4 +1,4 @@
-// Utility functions to determine the paths of the NAS backend package and workspace.
+// Paths of the backend package and of its workspace.
 
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';

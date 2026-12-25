@@ -1,6 +1,5 @@
 #!/usr/bin/env node
-// Script to package the NAS application into a reproducible archive.
-// Requires GNU tar 1.29 or later.
+// Packages the NAS application into a reproducible archive. Requires GNU tar 1.29 or later.
 
 import { execFileSync } from 'node:child_process';
 import {
@@ -53,12 +52,7 @@ function packagePath(value, field) {
   return posix.normalize(value);
 }
 
-/**
- * Packages the NAS application into a reproducible archive.
- * @param {Record<string, any>} options Options for packaging the NAS application.
- * @param {string} root The root directory of the NAS application.
- * @returns {void} Does not return a value; writes the packaged archive to the output directory.
- */
+/** Writes the archive in the output directory. */
 export function packageNas(options = {}, root = process.cwd()) {
   const values = {
     output: 'release-assets',
