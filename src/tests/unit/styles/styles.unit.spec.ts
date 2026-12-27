@@ -38,7 +38,30 @@ afterEach(() => {
   }
 });
 
+function luminance(hex: string): number {
+  const [red, green, blue] = [1, 3, 5].map((start) => {
+    const ratio = Number.parseInt(hex.slice(start, start + 2), 16) / 255;
+    return ratio <= 0.04045 ? ratio / 12.92 : ((ratio + 0.055) / 1.055) ** 2.4;
+  }) as [number, number, number];
+  return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+}
+
 describe('shared NAS styles', () => {
+  it.each(
+    ['light', 'dark'].flatMap((theme) =>
+      ['error', 'success', 'warning'].map((tone) => [theme, tone] as const),
+    ),
+  )('keeps on the %s theme the %s tone readable', (theme, tone) => {
+    root.dataset.theme = theme;
+    const colour = (name: string) => getComputedStyle(root).getPropertyValue(name).trim();
+    for (const behind of ['--nas-background', '--nas-surface', '--nas-sunken', '--nas-hover']) {
+      const [darker, lighter] = [colour(`--tone-${tone}`), colour(behind)]
+        .map(luminance)
+        .sort((one, other) => one - other) as [number, number];
+      expect((lighter + 0.05) / (darker + 0.05), behind).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
   it('supplies the existing light and dark app palettes', () => {
     expect(getComputedStyle(root).getPropertyValue('--nas-surface').trim()).toBe('#ffffff');
     root.dataset.theme = 'dark';

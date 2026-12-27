@@ -11,6 +11,8 @@ export interface AppContext {
   accent: string;
   locale: string;
   palette?: Partial<Record<PaletteRole, string>>;
+  /** In percent, only while the desktop shows through the windows. */
+  windowOpacity?: number;
 }
 
 export interface NasNotification {

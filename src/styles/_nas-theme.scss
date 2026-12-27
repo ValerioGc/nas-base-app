@@ -33,7 +33,7 @@
   --surface-shadow: transparent;
   --shadow: none;
   --tone-error: #b12838;
-  --tone-warning: #a76a13;
+  --tone-warning: #8a5a00;
   --tone-info: var(--accent);
   --tone-success: #28724a;
   --nas-error: var(--tone-error);
@@ -53,12 +53,19 @@
   --nas-border: #24394a;
   --nas-muted: #a4b6c3;
   --nas-accent: #3fd39b;
+  --tone-error: #ffa5a5;
+  --tone-warning: #f0c479;
+  --tone-success: #8bdab4;
 }
 
 :root[data-nas-shell='true'][data-theme] {
   color-scheme: normal;
   background: transparent;
-  --nas-app-background: color-mix(in srgb, var(--nas-background) 92%, transparent);
+  --nas-app-background: color-mix(
+    in srgb,
+    var(--nas-background) var(--nas-window-opacity, 92%),
+    transparent
+  );
   --nas-app-content: transparent;
 }
 

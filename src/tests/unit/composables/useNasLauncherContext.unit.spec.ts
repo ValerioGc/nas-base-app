@@ -50,6 +50,31 @@ describe('NAS launcher context', () => {
     shell.dispose();
   });
 
+  it('follows the opacity of the windows and forgets it when it is missing or not valid', async () => {
+    const { shell, receive } = shellFixture();
+    const root = document.createElement('div');
+    const wrapper = mount(ContextHarness, { props: { options: { shell, root } } });
+    const send = (windowOpacity?: unknown) =>
+      receive({ ...contextMessage, context: { ...contextMessage.context, windowOpacity } });
+
+    send(64);
+    expect(root.dataset.nasGlass).toBe('true');
+    expect(root.style.getPropertyValue('--nas-window-opacity')).toBe('64%');
+
+    for (const value of [undefined, 'red', -1, 101, Number.NaN]) {
+      send(64);
+      send(value);
+      expect(root.dataset.nasGlass).toBeUndefined();
+      expect(root.style.getPropertyValue('--nas-window-opacity')).toBe('');
+    }
+
+    send(64);
+    wrapper.unmount();
+    expect(root.hasAttribute('data-nas-glass')).toBe(false);
+    expect(root.style.getPropertyValue('--nas-window-opacity')).toBe('');
+    shell.dispose();
+  });
+
   it('restores host tokens on unmount and leaves an injected bridge usable', () => {
     const { shell, receive, remove } = shellFixture();
     const root = document.createElement('div');

@@ -9,6 +9,11 @@
   color: $foreground;
 }
 
+// The body already lays the background, a second layer would double it.
+:root[data-nas-glass='true'] .app_surface {
+  background: transparent;
+}
+
 .app_sidebar {
   box-sizing: border-box;
   position: sticky;

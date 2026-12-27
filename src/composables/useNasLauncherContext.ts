@@ -1,6 +1,12 @@
 import { onMounted, onUnmounted, readonly, ref, shallowRef } from 'vue';
 import { createNasShell } from '../services/nasShell';
-import { applyNasColor, applyNasPalette, paletteTokens } from '../services/palette';
+import {
+  applyNasColor,
+  applyNasPalette,
+  applyNasWindowOpacity,
+  paletteTokens,
+  windowOpacityToken,
+} from '../services/palette';
 import type { AppContext, NasContextOptions, NasLocale, NasTheme } from '../types/launcher';
 
 /**
@@ -31,8 +37,8 @@ export function useNasLauncherContext(options: NasContextOptions = {}) {
     root = options.root === undefined ? defaultRoot : options.root;
     if (root) {
       const element = root;
-      const attributes = ['data-theme', 'data-nas-shell'];
-      const tokens = ['--accent', ...Object.values(paletteTokens)];
+      const attributes = ['data-theme', 'data-nas-shell', 'data-nas-glass'];
+      const tokens = ['--accent', windowOpacityToken, ...Object.values(paletteTokens)];
       const savedAttributes = attributes.map((key) => [key, element.getAttribute(key)] as const);
       const savedTokens = tokens.map(
         (key) =>
@@ -84,6 +90,7 @@ export function useNasLauncherContext(options: NasContextOptions = {}) {
         root.dataset.theme = theme.value;
         applyNasColor(root, '--accent', message.context.accent);
         applyNasPalette(message.context.palette, root);
+        applyNasWindowOpacity(root, message.context.windowOpacity);
       }
     });
 

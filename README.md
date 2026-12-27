@@ -298,6 +298,10 @@ tokens to `document.documentElement`. Missing or invalid colors remove their ove
 On unmount, previous attributes and token values are restored. Pass `root` to use another
 element, or `root: null` to disable DOM changes. Use one instance per root element.
 
+While the launcher lets the desktop show through the windows, the context carries `windowOpacity` and
+the root gets `data-nas-glass` and `--nas-window-opacity`. Only the background of the page follows it.
+An app that lays another full background over the page keeps it transparent under `data-nas-glass`.
+
 Shared styles provide light and dark defaults and an app page reset. Layout tokens include
 `--nas-app-sidebar-width`, `--nas-app-content-padding`, `--nas-app-mobile-padding`,
 `--nas-app-sidebar-padding`, `--nas-app-nav-padding`, `--nas-app-nav-gap`, `--nas-app-icon-gap`,

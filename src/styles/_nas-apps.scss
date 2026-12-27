@@ -3,7 +3,7 @@
   --nas-panel: var(--surface-bg, var(--surface, var(--nas-surface)));
   --nas-outline: var(--surface-border, var(--border, var(--nas-border)));
   --nas-rollover: var(--surface-hover, var(--surface-soft, var(--nas-hover)));
-  --nas-error: var(--status-error, var(--danger, #b12838));
+  --nas-error: var(--status-error, var(--danger, var(--tone-error)));
 
   min-width: 0;
   color: var(--nas-text);
