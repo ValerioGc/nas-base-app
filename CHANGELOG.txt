@@ -2,6 +2,12 @@
 
 All notable changes to @valeriogc/nas-base-app are documented in this file.
 
+## [0.9.7]
+
+### Added
+
+- Add window opacity feature for transparent backgrounds.
+
 ## [0.9.6]
 
 ### Changed
