@@ -55,16 +55,17 @@ also remain outside the library.
 
 | App                   | Library features                                                                                                                     |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `nas-antivirus`       | Bridge adapter, context, i18n, icons, switch, stepper, modal container, power intervals, controls, styles and tools                  |
 | `nas-backup-manager`  | Bridge adapter, context, i18n, layout, confirmations, empty states, schedules, styles and tools                                      |
 | `nas-cleanup-manager` | Context, i18n, layout, modal container, loading, empty states, switch, stepper, sizes, schedules, styles and tools                   |
 | `nas-disk-manager`    | Bridge adapter, context, i18n, heading, icons, loading, switch, dialogs, styles and tools                                            |
 | `nas-docs-reader`     | Bridge adapter, context, i18n, icons, loading, empty states, modal container, documents, sizes, styles and tools                     |
-| `nas-file-manager`    | Bridge adapter, context, documents, palette, scrollbar and tools, including a storage-specific smoke wrapper                         |
+| `nas-file-manager`    | Bridge adapter, context, documents, icons, palette, scrollbar and tools, including a storage-specific smoke wrapper                  |
 | `nas-log-manager`     | Bridge adapter, context, i18n, heading, icons, modal details, styles and tools                                                       |
 | `nas-mail-client`     | Context, i18n, layout, icons, switch, confirmation, empty folders, modal container and tools                                         |
 | `nas-music-library`   | Bridge adapter, context, i18n, layout, heading, icons, loading, empty states, dialogs, documents, sizes, styles and tools            |
 | `nas-picture-manager` | Iframe behavior, NAS palette and tools                                                                                               |
-| `nas-security-center` | Bridge adapter, context, i18n, icons, switch, stepper, modal container, power intervals, controls, styles and tools                  |
+| `nas-security-center` | Bridge adapter, context, i18n, icons, switch, stepper, modal container, controls, styles and tools                                   |
 | `nas-sync-manager`    | Context, i18n, layout, dialogs, confirmation, loading, empty states, stepper, sizes, styles and tools                                |
 | `nas-text-editor`     | Bridge adapter, context, i18n, icons, dialogs, confirmations, styles and tools                                                       |
 | `nas-system-monitor`  | Bridge adapter, context, i18n, icons, loading, switch, stepper, confirmations, empty states, modal container, documents and controls |

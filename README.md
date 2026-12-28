@@ -18,7 +18,7 @@ The package is published on GitHub Packages. Add this scope to the application's
 Declare the published version in `package.json`:
 
 ```json
-"dependencies": { "@valeriogc/nas-base-app": "0.9.5" }
+"dependencies": { "@valeriogc/nas-base-app": "0.9.7" }
 ```
 
 Local installs need a classic token with `read:packages` in your own `~/.npmrc`
