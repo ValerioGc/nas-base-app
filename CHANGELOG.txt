@@ -2,6 +2,16 @@
 
 All notable changes to @valeriogc/nas-base-app are documented in this file.
 
+## [0.9.8]
+
+### Added
+
+- Add 'config' capability to internal tools and tests.
+
+### Changed
+
+- Update package version to 0.9.7 in README and COMPONENTS.md.
+
 ## [0.9.7]
 
 ### Added
