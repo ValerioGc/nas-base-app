@@ -263,6 +263,7 @@ test('accepts the network and launcher-only capabilities the applications declar
     { capability: 'mail-events', version: 1, endpoint: '/internal/events' },
     { capability: 'cache', version: 1, endpoint: '/internal/cache' },
     { capability: 'trash', version: 1, endpoint: '/internal/trash' },
+    { capability: 'config', version: 1, endpoint: '/internal/config' },
     { capability: 'search', version: 1, endpoint: '/api/launcher/search' },
   ];
   f.entries[0].data = JSON.stringify(manifest);

@@ -398,7 +398,7 @@ function validateCapability(capability) {
     'Invalid capability version',
   );
 
-  const internal = ['mail-events', 'cache', 'trash'].includes(capability.capability);
+  const internal = ['mail-events', 'cache', 'trash', 'config'].includes(capability.capability);
   check(
     typeof capability.endpoint === 'string' &&
       capability.endpoint.length <= 256 &&

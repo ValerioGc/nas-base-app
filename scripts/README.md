@@ -45,7 +45,7 @@ it uses only Node built-in modules and can run from an unrelated directory.
 
 Backend tools support an Axum workspace with `backend/axum/Cargo.toml` or Picture's direct
 `backend/Cargo.toml` crate. The checker recognizes `smtp` and `sync` networks and launcher-only
-capabilities under `/internal/`: `mail-events`, `cache` and `trash`.
+capabilities under `/internal/`: `mail-events`, `cache`, `trash` and `config`.
 
 ## Node imports
 
